@@ -1,0 +1,54 @@
+{
+	"res://addons/simple_cards/card/card_layout/default_card_back_layout.tscn": {
+		"enabled": true,
+		"last_modified": 0.0,
+		"layout_id": "default_back",
+		"tags": []
+	},
+	"res://addons/simple_cards/card/card_layout/default_card_layout.tscn": {
+		"enabled": true,
+		"last_modified": 0.0,
+		"layout_id": "default",
+		"tags": []
+	},
+	"res://scenes/cards/card_back.tscn": {
+		"enabled": true,
+		"last_modified": 1797115178.0,
+		"layout_id": "game_card_back",
+		"tags": [
+			"back"
+		]
+	},
+	"res://scenes/cards/card_face.tscn": {
+		"enabled": true,
+		"last_modified": 1797115176.0,
+		"layout_id": "game_card_face",
+		"tags": [
+			"front"
+		]
+	},
+	"res://scenes/cards/card_face_1.tscn": {
+		"enabled": true,
+		"last_modified": 1797154255.0,
+		"layout_id": "game_card_face_1",
+		"tags": [
+			"front"
+		]
+	},
+	"res://scenes/cards/card_face_2.tscn": {
+		"enabled": true,
+		"last_modified": 1797154255.0,
+		"layout_id": "game_card_face_2",
+		"tags": [
+			"front"
+		]
+	},
+	"res://scenes/cards/card_face_3.tscn": {
+		"enabled": true,
+		"last_modified": 1797154255.0,
+		"layout_id": "game_card_face_3",
+		"tags": [
+			"front"
+		]
+	}
+}

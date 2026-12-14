@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/curse_overlay.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="2_vignette"]
+[ext_resource type="Shader" path="res://shaders/strobe.gdshader" id="3_strobe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("2_vignette")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_strobe"]
+shader = ExtResource("3_strobe")
+
+[node name="CurseOverlay" type="CanvasLayer"]
+layer = 4
+script = ExtResource("1_script")
+
+[node name="Vignette" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_vignette")
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="StrobeLayer" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Strobe" type="ColorRect" parent="StrobeLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_strobe")

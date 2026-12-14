@@ -1,0 +1,88 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="FontFile" uid="uid://dqx7c2q1y7m3f" path="res://assets/PressStart2P-Regular.ttf" id="1_font"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="3_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_small"]
+size = Vector2(92, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jump"]
+size = Vector2(168, 92)
+
+[node name="TouchControls" type="CanvasLayer"]
+script = ExtResource("3_script")
+
+[node name="Left" type="TouchScreenButton" parent="."]
+position = Vector2(70, 652)
+shape = SubResource("RectangleShape2D_small")
+action = &"move_left"
+
+[node name="Box" type="ColorRect" parent="Left"]
+offset_left = -46.0
+offset_top = -46.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Label" type="Label" parent="Left"]
+offset_left = -46.0
+offset_top = -46.0
+offset_right = 46.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TouchScreenButton" parent="."]
+position = Vector2(174, 652)
+shape = SubResource("RectangleShape2D_small")
+action = &"move_right"
+
+[node name="Box" type="ColorRect" parent="Right"]
+offset_left = -46.0
+offset_top = -46.0
+offset_right = 46.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Label" type="Label" parent="Right"]
+offset_left = -46.0
+offset_top = -46.0
+offset_right = 46.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Jump" type="TouchScreenButton" parent="."]
+position = Vector2(1172, 652)
+shape = SubResource("RectangleShape2D_jump")
+action = &"jump"
+
+[node name="Box" type="ColorRect" parent="Jump"]
+offset_left = -84.0
+offset_top = -46.0
+offset_right = 84.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Label" type="Label" parent="Jump"]
+offset_left = -84.0
+offset_top = -46.0
+offset_right = 84.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 16
+text = "JUMP"
+horizontal_alignment = 1
+vertical_alignment = 1

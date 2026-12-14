@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cmroccj8esvpw"]
+
+[ext_resource type="TileSet" uid="uid://djtfgi4228y0f" path="res://assets/1bit_tileset.tres" id="1_myinc"]
+
+[node name="Node2D" type="Node2D" unique_id=1350538484]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1499609975]
+tile_set = ExtResource("1_myinc")
+format = 2
+layer_0/tile_data = PackedInt32Array(65538, 983040, 5, 65539, 1048576, 5, 65540, 1048576, 5, 65541, 1048576, 5, 65542, 1114112, 5, 131074, 1114112, 268435462, 262150, 1114112, 7, 196614, 1114112, 6, 262148, 1048576, 7, 262149, 1048576, 268435463, 262147, 1114112, 1342177287, 131078, 983040, 805306374, 196610, 1114112, 1342177287)

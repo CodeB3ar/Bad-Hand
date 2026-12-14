@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://wkcam2kuolhf"]
+
+[ext_resource type="SpriteFrames" uid="uid://dicaof4m8e1gj" path="res://player/player_frames.tres" id="1_frames"]
+[ext_resource type="Script" uid="uid://mcdvdijcdtyj" path="res://scripts/player.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/curse_camera.gd" id="3_camera"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(11, 11)
+
+[node name="Player" type="CharacterBody2D" unique_id=299753741]
+collision_layer = 3
+script = ExtResource("2_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1536791484]
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1286538279]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1502330308]
+zoom = Vector2(4.5, 4.5)
+ignore_rotation = false
+script = ExtResource("3_camera")

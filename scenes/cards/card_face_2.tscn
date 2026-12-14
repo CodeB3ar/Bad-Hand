@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/simple_cards/card/card_layout/card_layout.gd" id="1_layout"]
+[ext_resource type="Texture2D" path="res://assets/CuteCards - asset pack/CuteCards.png" id="2_sheet"]
+[ext_resource type="Script" path="res://addons/simple_cards/card/card_layout/card_animation_resource/prebuild_animations/scale_animation.gd" id="3_scale"]
+[ext_resource type="FontFile" path="res://assets/PressStart2P-Regular.ttf" id="4_font"]
+[ext_resource type="Material" path="res://assets/cards/icon_material.tres" id="5_mat"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face"]
+atlas = ExtResource("2_sheet")
+region = Rect2(1400, 0, 100, 144)
+
+[sub_resource type="Resource" id="Resource_focus_in"]
+resource_local_to_scene = true
+script = ExtResource("3_scale")
+scale_value = Vector2(1.08, 1.08)
+custom_z_index = 100
+duration = 0.15
+
+[sub_resource type="Resource" id="Resource_focus_out"]
+resource_local_to_scene = true
+script = ExtResource("3_scale")
+scale_value = Vector2(1, 1)
+duration = 0.15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pip_on"]
+bg_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+anti_aliasing = true
+
+[node name="CardLayout" type="Container"]
+offset_right = 200.0
+offset_bottom = 288.0
+script = ExtResource("1_layout")
+card_size = Vector2i(200, 288)
+anim_group_checked = true
+focus_in_animation = SubResource("Resource_focus_in")
+focus_out_animation = SubResource("Resource_focus_out")
+metadata/is_layout = true
+metadata/layout_id = "game_card_face_2"
+metadata/tags = ["front"]
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 2
+texture = SubResource("AtlasTexture_face")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 26.0
+offset_top = 60.0
+offset_right = -26.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 11
+text = "HEAVY FEET"
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+
+[node name="Icon" type="TextureRect" parent="Content"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -31.0
+offset_right = 31.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = ExtResource("5_mat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Effect" type="Label" parent="Content"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -100.0
+offset_right = -24.0
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 9
+text = "GRAVITY +15%"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Pips" type="HBoxContainer" parent="Content"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -52.0
+offset_right = 10.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Pip1" type="Panel" parent="Content/Pips"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pip_on")
+
+[node name="Pip2" type="Panel" parent="Content/Pips"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pip_on")

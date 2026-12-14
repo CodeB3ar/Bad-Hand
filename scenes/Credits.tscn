@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://c6abuwl2hq116"]
+
+[ext_resource type="Script" uid="uid://cm83os8e40gt6" path="res://scripts/control.gd" id="1_ynf4x"]
+[ext_resource type="Texture2D" uid="uid://t5wgb1a44i8y" path="res://assets/credits_bg.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://dqx7c2q1y7m3f" path="res://assets/PressStart2P-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://cg7fo5vmfvjg4" path="res://assets/1bit_tilemap.png" id="5_tiles"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arrow"]
+atlas = ExtResource("5_tiles")
+region = Rect2(192, 48, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0, 0, 0, 0.78)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[node name="Control" type="Control" unique_id=1504258636]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ynf4x")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 36.0
+offset_right = 200.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 32
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Box" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -324.0
+offset_top = -128.0
+offset_right = 324.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -104.0
+offset_right = 300.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Text" type="Label" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+text = "CODE
+Godot Engine documentation
+www.docs.godotengine.org
+
+Score and replay
+Godot Engine documentation
+docs.godotengine.org/getting_started/first_3d_game/08.score_and_replay.html
+
+Singletons (Autoload)
+Godot Engine documentation
+docs.godotengine.org/tutorials/scripting/singletons_autoload.html
+
+2D Platformer Demo
+by the Godot Engine team
+License: MIT
+github.com/godotengine
+
+Card flipping guide
+by Justin Calleja
+justincalleja.com
+
+Drag, Drop, and Tween Animations
+learn-godot, Module 4, Lesson 2
+bjamba.github.io
+
+Godot 4 Beginner Tutorial:
+Build Your First Tiny Game
+by Godot Learning
+godotlearning.com/blog/godot-4-complete-beginner-tutorial-first-game
+
+Don't Get Caught
+by Teachify
+teachify.school/video-game-design/lessons/dont_get_caught
+
+Learn Godot 4 by Making a 2D Platformer
+Part 18: Game Over & Death
+by Christine Coomans
+christinec-dev.medium.com
+
+SimpleCards
+by Twdoor
+License: MIT
+github.com/twdoor/simple-cards-v-2
+
+AnimationPlayer class reference
+Godot Engine documentation
+docs.godotengine.org/en/stable/classes/class_animationplayer.html
+
+Using signals
+Godot Engine documentation
+docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html
+
+Scene transition fade
+Coding Quests
+codingquests.io/blog/godot-4-scene-transitions-fade
+
+SceneTree class reference
+Godot Engine documentation
+docs.godotengine.org/en/stable/classes/class_scenetree.html
+
+AudioStreamPlayer and
+AudioStreamOggVorbis
+class reference
+Godot Engine documentation
+docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html
+
+Platform Quest: 2D Platformer Template
+by Summer Engine
+License: MIT
+github.com/SummerEngine/template-2d-brario-platformer
+
+Outpost Assault
+by Quiver
+License: MIT
+github.com/quiver-dev/tower-defense-godot4
+
+Tweens 2D
+by Bauke Regnerus
+License: MIT
+github.com/Baukereg/godot-tweens-2d
+
+Heads up display (Your first 2D game)
+Godot Engine documentation
+docs.godotengine.org/en/stable/getting_started/first_2d_game/06.heads_up_display.html
+
+CARDS
+Heavy Feet
+Godot basic movement template
+Godot Engine team
+License: MIT
+github.com/godotengine/godot
+
+Slippery Soles
+2D platform character recipe
+by Chris Bradfield, Godot Recipes
+License: MIT
+kidscancode.org/godot_recipes/4.x
+
+Head Wind and Mirror World
+CharacterBody2D and Input class reference
+Godot Engine documentation
+docs.godotengine.org/en/stable/classes
+
+Nausea
+Hit stop and screen shake tutorial
+Godot Engine forum
+License: MIT
+forum.godotengine.org
+
+Tunnel Vision
+Camera2D class reference
+Godot Engine documentation
+docs.godotengine.org/en/stable/classes/class_camera2d.html
+
+Vignette
+Vignette shader
+godotshaders.com
+License: CC0
+godotshaders.com/shader/vignette
+
+Heartless
+Screen Damage Flash shader
+godotshaders.com
+License: MIT
+godotshaders.com/shader/screen-damage-flash-square-gradient-hit-effect
+
+Colour Storm
+Texture-Based Color Swapper shader
+and Rainbow Gradient that ignores Black
+godotshaders.com
+License: CC0
+godotshaders.com/shader/texture-based-color-swapper
+
+Colour Storm (screen pass)
+Screen-reading shaders
+Godot Engine documentation
+docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html
+
+Card upgrades
+Deck builder tutorial
+by guladam
+License: MIT
+github.com/guladam/deck_builder_tutorial
+
+
+ASSETS
+1-Bit Platformer Pack
+by Kenney
+www.kenney.nl
+License: CC0
+
+Cute Cards Pack
+by Dani Maccari
+dani-maccari.itch.io
+Free for personal or commercial use 
+with credit to the author
+
+Board Game Icons
+by Kenney
+www.kenney.nl
+License: CC0
+
+Cloud ring icon
+by Lorc
+game-icons.net
+License: CC BY 3.0
+
+
+MUSIC
+BooxBep Chiptune
+by Fupi
+License: CC0
+opengameart.org/content/booxbep-chiptune
+
+
+SOUND
+Kenney UI Audio
+hover and click sounds
+by Kenney
+License: CC0
+kenney.nl/assets/ui-audio
+
+Soundpack 02
+jump sound
+by crazyduckgames
+License: CC0
+opengameart.org/content/soundpack-02"
+
+[node name="Back" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 88.0
+offset_bottom = 88.0
+texture_normal = SubResource("AtlasTexture_arrow")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

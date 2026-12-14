@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://addons/simple_cards/card/card_layout/card_layout.gd" id="1_layout"]
+[ext_resource type="Texture2D" path="res://assets/CuteCards - asset pack/CuteCards.png" id="2_sheet"]
+[ext_resource type="Script" path="res://addons/simple_cards/card/card_layout/card_animation_resource/prebuild_animations/scale_animation.gd" id="3_scale"]
+[ext_resource type="Script" path="res://addons/simple_cards/card/card_layout/card_animation_resource/prebuild_animations/fade_animation.gd" id="4_fade"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_back"]
+atlas = ExtResource("2_sheet")
+region = Rect2(1400, 144, 100, 144)
+
+[sub_resource type="Resource" id="Resource_focus_in"]
+resource_local_to_scene = true
+script = ExtResource("3_scale")
+scale_value = Vector2(1.08, 1.08)
+custom_z_index = 100
+duration = 0.15
+
+[sub_resource type="Resource" id="Resource_focus_out"]
+resource_local_to_scene = true
+script = ExtResource("3_scale")
+scale_value = Vector2(1, 1)
+duration = 0.15
+
+[sub_resource type="Resource" id="Resource_flip_in"]
+resource_local_to_scene = true
+script = ExtResource("4_fade")
+fade_duration = 0.15
+
+[sub_resource type="Resource" id="Resource_flip_out"]
+resource_local_to_scene = true
+script = ExtResource("4_fade")
+fade_type = 1
+fade_duration = 0.15
+
+[node name="CardLayout" type="Container"]
+offset_right = 200.0
+offset_bottom = 288.0
+script = ExtResource("1_layout")
+card_size = Vector2i(200, 288)
+anim_group_checked = true
+focus_in_animation = SubResource("Resource_focus_in")
+focus_out_animation = SubResource("Resource_focus_out")
+flip_in_animation = SubResource("Resource_flip_in")
+flip_out_animation = SubResource("Resource_flip_out")
+metadata/is_layout = true
+metadata/layout_id = "game_card_back"
+metadata/tags = ["back"]
+
+[node name="Back" type="TextureRect" parent="."]
+layout_mode = 2
+texture = SubResource("AtlasTexture_back")
+expand_mode = 1
+stretch_mode = 5
